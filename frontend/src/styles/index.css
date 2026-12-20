@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Crimson Protocol — Core Palette */
+  --color-oxblood: #24151b;
+  --color-wine: #542635;
+  --color-crimson: #e65364;
+  --color-crimson-hover: #d44253;
+  --color-amber: #f2a65a;
+  --color-blush: #f5e9e5;
+
+  /* Supporting Surfaces & Ink */
+  --color-surface: #ffffff;
+  --color-subtle: #f9f2ef;
+  --color-ink: #292126;
+  --color-muted: #81747a;
+  --color-line: #e6d7d7;
+  --color-on-accent: #24151b;
+
+  /* Accessible Semantic Status Colors */
+  --color-status-ok: #1e6b52;
+  --color-status-ok-bg: #e8f3ee;
+  --color-status-ok-border: #bddccf;
+  --color-status-warn: #8a5314;
+  --color-status-warn-bg: #fdf2e6;
+  --color-status-warn-border: #f2cfa3;
+  --color-status-err: #a31f33;
+  --color-status-err-bg: #fdecef;
+  --color-status-err-border: #f1bcc4;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-blush);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle industrial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-blush);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cab7b9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}

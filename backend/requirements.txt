@@ -1,0 +1,16 @@
+# TRACEFORGE Backend Dependencies (Phase 1 Foundation)
+# Core API & configuration
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.11.4
+pydantic-settings==2.9.1
+
+# Database
+sqlalchemy==2.0.40
+
+# File upload support (required by FastAPI UploadFile in upcoming ingestion routes)
+python-multipart==0.0.20
+
+# Testing
+pytest==8.3.5
+httpx==0.28.1
