@@ -1,104 +1,159 @@
 # TRACEFORGE
+### A Computing Engine for Universal Log Intelligence
 
-**Computing Systems & Universal Log Processing Framework**
+TRACEFORGE is an independent computing project focused on making log data from different systems easier to process, organize, and analyze through a unified architecture.
 
-An independent computing systems implementation inspired by the published Smart India Hackathon 2026 problem statement **SIH26156 — Universal Log Pre-processing Framework** (National Technical Research Organisation). This project is **not** an official NTRO product.
+Modern computing environments generate logs in different formats and structures. Working with these sources individually makes standardization, correlation, and further analysis difficult. TRACEFORGE explores how a common processing framework can address this problem.
 
----
+## Project Overview
 
-## Current Status: Phase 1 — Foundation and Design System
+The objective is to develop a modular, vendor-independent log intelligence engine that can accept heterogeneous log sources and progressively transform them into a consistent representation.
 
-Phase 1 delivers the modular backend foundation, PostgreSQL-compatible SQLAlchemy schema, FastAPI service with Swagger documentation, and the responsive React + TypeScript interface implementing the **Crimson Protocol** design system.
+The architecture is designed around:
 
-**Implemented in Phase 1**
-- Modular FastAPI backend (`backend/app/`) with typed Pydantic settings, structured JSON logging, safe exception handlers, CORS, and request timing headers (`X-Request-ID`, `X-Process-Time-Ms`).
-- SQLAlchemy ORM schema covering all core entities: `log_sources`, `parser_configurations`, `field_mappings`, `ingestion_jobs`, `raw_log_records`, `parsed_events`, `normalized_events`, `integrity_records`, `processing_errors`, and `processing_metrics`.
-- SQLite local development database with enforced foreign keys and WAL mode; compatible with PostgreSQL connection strings via `TRACEFORGE_DATABASE_URL`.
-- Live REST endpoints: `GET /`, `GET /api/v1/health`, `GET /api/v1/system/overview`, `GET /api/v1/system/architecture`, plus OpenAPI docs at `/docs`.
-- React + TypeScript + Vite + Tailwind CSS v4 frontend (`frontend/`) using the Crimson Protocol palette (`#24151B`, `#542635`, `#E65364`, `#F2A65A`, `#F5E9E5`) with `Space Grotesk`, `IBM Plex Sans`, and `IBM Plex Mono`.
-- Responsive desktop sidebar and mobile drawer navigation, live Overview dashboard backed by real database counts, live System Documentation view backed by SQLAlchemy metadata, and honest phase-gated specification views for Phases 2–7.
+- **Universal Log Processing:** A common foundation for handling logs from different sources.
+- **Normalization:** Converting different log structures into a consistent format.
+- **Source Traceability:** Maintaining the relationship between processed records and their original input.
+- **Modular Architecture:** Keeping processing components independent and extensible.
+- **System Integration:** Designing APIs that can support future analytics and monitoring integrations.
 
-**Not yet implemented (Phases 2–9)**
-- Log ingestion and upload endpoints (Phase 2)
-- Content-based format detectors for Syslog, JSON, CSV, XML, CEF, and LEEF (Phase 2)
-- Plugin-oriented parser registry and individual parsers (Phase 3)
-- Canonical event normalization, validation engine, and SHA-256 integrity hashing (Phase 4)
-- Batch/incremental pipeline execution and error isolation (Phase 5)
-- Source registry CRUD and Event Explorer search/filtering (Phase 6)
-- Analytics aggregations, benchmarking, and export (Phase 7)
-- Security hardening and Docker deployment (Phase 8)
-- Full test suite and final verification (Phase 9)
+## Core Technology Stack
 
----
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| API Communication | REST APIs |
+| Styling | CSS |
+| Version Control | Git and GitHub |
 
-## Project Structure
+## Repository Structure
 
 ```text
 TRACEFORGE/
+│
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/          # Health and system inspection routes
-│   │   ├── core/            # Structured logging and exception handlers
-│   │   ├── models/          # SQLAlchemy ORM schema (10 core tables)
-│   │   ├── schemas/         # Pydantic request/response contracts
-│   │   ├── services/        # Live system & architecture metadata service
-│   │   ├── config.py        # Environment-based Settings
-│   │   ├── database.py      # Engine, session factory, init_database()
-│   │   └── main.py          # FastAPI entry point
+│   │   ├── api/
+│   │   │   └── v1/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   └── main.py
+│   │
 │   ├── tests/
-│   │   └── test_health.py   # Phase 1 API verification tests
-│   ├── requirements.txt
-│   └── .env.example
+│   └── requirements.txt
+│
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # BrandMark, PageHeader, StatusBadge
-│   │   ├── layouts/         # AppShell & navigation config
-│   │   ├── pages/           # Overview, System Documentation, Phase Contracts
-│   │   ├── services/        # Typed backend API client
-│   │   ├── styles/          # Crimson Protocol Tailwind v4 theme
-│   │   ├── types/           # Shared TypeScript interfaces
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── index.html
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── styles/
 │   ├── package.json
-│   ├── tsconfig.json
-│   ├── vite.config.ts
-│   └── .env.example
+│   └── vite.config.ts
+│
 ├── .gitignore
 └── README.md
 ```
 
----
+## Getting Started
 
-## Running Locally (Windows PowerShell)
+### Prerequisites
 
-### 1. Backend Setup & Run
+- Python 3.10 or later
+- Node.js and npm
+- Git
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Bhakti2007-hub/TRACEFORGE-Universal-Log-Intelligence.git
+cd TRACEFORGE-Universal-Log-Intelligence
 ```
 
-Swagger UI: `http://127.0.0.1:8000/docs`  
-Health check: `http://127.0.0.1:8000/api/v1/health`
+### 2. Start the backend
 
-### 2. Frontend Setup & Run (New Terminal)
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
 
 ```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 3. Start the frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Frontend UI: `http://127.0.0.1:5173`
+Open the local address displayed by Vite in your terminal.
 
-### 3. Run Backend Tests
+## Development Status
 
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-pytest -v
-```
+TRACEFORGE is being developed incrementally.
+
+The current repository establishes the initial application foundation, including the frontend structure, backend application structure, API endpoints, system schemas, and initial health testing.
+
+The broader engineering roadmap includes:
+
+1. Log ingestion and source identification.
+2. Format parsing and normalization.
+3. Unified event representation.
+4. Data validation and provenance tracking.
+5. Storage and querying.
+6. Processing analytics and system integration.
+7. Testing, performance evaluation, and documentation.
+
+Features are considered implemented only when their corresponding code and tests are available in the repository.
+
+## Engineering Principles
+
+- Preserve original input data wherever possible.
+- Keep processing logic modular and maintainable.
+- Avoid dependence on a single log vendor.
+- Design APIs with clear contracts.
+- Validate processing results instead of assuming successful transformations.
+- Document limitations and supported input formats.
+
+## Project Inspiration
+
+This project is independently developed as a technical exploration inspired by the problem of universal log preprocessing described in SIH problem statement SIH26156.
+
+It is not an official NTRO product or an officially affiliated implementation.
+
+## Author
+
+**Bhakti Shinde**
+
+B.Tech – Information Technology
+
+GitHub: [Bhakti2007-hub](https://github.com/Bhakti2007-hub)
+
+---
+
+*TRACEFORGE — Bringing heterogeneous system logs into a unified computing framework.*
